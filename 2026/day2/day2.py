@@ -1,5 +1,17 @@
 ORDER = "roygbv"
 
+def get_lenght(char: str, pos: int):
+    current_pos = pos + 1
+    if(current_pos == len(ORDER)):
+        current_pos = 0
+    length = 1
+    while(ORDER[current_pos] != char):
+        current_pos+=1
+        length+=1
+        if(current_pos == len(ORDER)):
+            current_pos = 0
+    return length
+
 def part1(code: str):
     pos = 0
     current_pos_obj = 0
@@ -15,18 +27,6 @@ def part1(code: str):
             travel_points += temp_travel
             temp_travel = 0
     return travel_points
-
-def get_lenght(char: str, pos: int):
-    current_pos = pos + 1
-    if(current_pos == len(ORDER)):
-        current_pos = 0
-    length = 1
-    while(ORDER[current_pos] != char):
-        current_pos+=1
-        length+=1
-        if(current_pos == len(ORDER)):
-            current_pos = 0
-    return length
 
 def part2(code: str):
     available_chars = list(code)
