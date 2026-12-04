@@ -48,12 +48,6 @@ def part2(map: list[list[str]]):
 
 if __name__ == "__main__":
     txt = open("day3/input.txt")
-    map = []
-    for y in txt.readlines():
-        temp = []
-        for x in y.strip():
-            temp.append(x)
-        map.append(temp)
-
+    map = [[x for x in y.strip()] for y in txt.readlines()]
     part1(map)
     part2(map)
